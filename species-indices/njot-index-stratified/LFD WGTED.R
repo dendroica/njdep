@@ -157,7 +157,7 @@ FactorAssignment <- function(area, stratum) { # MACRO1
   return(factor)
 }
 
-LFD <- function(mypath, myspp, ABUND, SECOND, area = "ALL", cruise = "ALL", outdir, totlenin = F) {
+LFD <- function(myspp, ABUND, SECOND, area = "ALL", cruise = "ALL", outdir, totlenin = F) {
   value_map <- c(
     "Black drum" = "PC",
     "Lobster - F (GE53mm)" = "HA53F",

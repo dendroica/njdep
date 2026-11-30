@@ -1,13 +1,27 @@
+source("./WGTED-ARIM.R")
+source("./LFD WGTED.R")
+library(ggplot2)
+library(dplyr)
+library(slider)
 input <- Sys.getenv("MYPATH")
-source("./species-indices/njot-index-stratified/WGTED-ARIM.R")
-source("./species-indices/njot-index-stratified/LFD WGTED.R")
+load(file.path(Sys.getenv("FILEPATH"),"data/njot_all.RData"))
+catch <- catch[catch$SPP==631,]
+second <- length[length$SPP==631,]
+abund <- merge(tows, catch, all=T) 
+abund$YEAR <- as.integer(sapply(abund$ID, function(x) substr(x, 1, 4)))
+abund <- abund[abund$VALIDITY > 0,]
+second <- merge(tows, second)
+second <- second[second$VALIDITY > 0,]
+abund[is.na(abund$SPP),]$WEIGHT <- 0
+abund[is.na(abund$SPP),]$NUMBER <- 0
+abund <- abund[abund$VALIDITY > 0,]
 outdir <- file.path(Sys.getenv("FILEPATH"),"output/sasr")
 
 #index <- WgtedAriM(input, "Jonah crab", outdir=outdir)
 # index <- WgtedAriM(input, "Black drum", area="INM", cruise="Oct", outdir=outdir)
 # index <- WgtedAriM(input, "Scup", outdir=outdir) #"INM", "AugOct"
 #index <- WgtedAriM(input, myspp="Spot", area="INM", cruise="AugOct", outdir=outdir)
-index <- WgtedAriM(input, "Spot", outdir=outdir)
+#index <- WgtedAriM(input, "Spot", outdir=outdir)
 # index <- WgtedAriM(input, "Summer flounder", outdir=outdir)
 # index <- WgtedAriM(input, "Summer flounder", cruise="AprthruOct", outdir=outdir)
 # index <- WgtedAriM(input, "Tautog", outdir=outdir)
@@ -30,4 +44,8 @@ index <- WgtedAriM(input, "Spot", outdir=outdir)
 
 # index <- WgtedAriM(input, "Striped bass", cruise="Apr", outdir=outdir)
 #lf <- LFD(input, "Striped bass", cruise = "Apr", outdir = outdir, totlenin=T)
-lf <- LFD(input, "Spot", outdir = outdir)
+#lf <- LFD(input, "Spot", outdir = outdir)
+
+index_annual <- WgtedAriM("Sheepshead", abund, outdir=outdir)
+index <- WgtedAriM(myspp="Sheepshead", abund, area="INM", cruise="AugOct", outdir=outdir)
+lf <- LFD("Sheepshead", abund, second, outdir = outdir)

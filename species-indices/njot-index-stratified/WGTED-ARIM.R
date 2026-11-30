@@ -110,7 +110,7 @@ Macro8 <- function(tsamw) {
     select(-NMSESUM1) #-WMSESUM1
 }
 
-WgtedAriM <- function(mypath, myspp, abund, area = "ALL", cruise = "ALL", outdir) {
+WgtedAriM <- function(myspp, abund, area = "ALL", cruise = "ALL", outdir) {
   value_map <- c(
     "Black drum" = "PC",
     "Lobster - F (GE53mm)" = "HA53F",

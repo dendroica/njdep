@@ -33,8 +33,8 @@ source("./njot-index-stratified/LFD WGTED.R")
 outdir <- file.path(Sys.getenv("FILEPATH"),"output/sasr")
 
 index_annual <- WgtedAriM(input, "Spot", abund, outdir=outdir)
-index <- WgtedAriM(input, myspp="Spot", abund, area="INM", cruise="AugOct", outdir=outdir)
-lf <- LFD(input, "Spot", abund, second, outdir = outdir)
+index <- WgtedAriM(myspp="Spot", abund, area="INM", cruise="AugOct", outdir=outdir)
+lf <- LFD("Spot", abund, second, outdir = outdir)
 
 #index_annual2 <- WgtedAriM(input, "Spot", abund2, outdir=outdir)
 #index2 <- WgtedAriM(input, myspp="Spot", abund2, area="INM", cruise="AugOct",
