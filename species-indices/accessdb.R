@@ -22,8 +22,9 @@ oceantrawl <- function(path_to_db, outfile) {
   catch <- sqlQuery(dummy_db, "SELECT * FROM CATCH")
   tows <- sqlQuery(dummy_db, paste0("SELECT * FROM TOWS"))
   length <- sqlQuery(dummy_db, paste0("SELECT * FROM LENGTH"))
+  spp <- sqlQuery(dummy_db, paste0("SELECT * FROM SPPLIST"))
   odbcClose(dummy_db)
-  save(catch,tows,length,file=outfile)
+  save(catch,tows,length,spp,file=outfile)
 } 
 oceantrawl(trawl, outfile)
 

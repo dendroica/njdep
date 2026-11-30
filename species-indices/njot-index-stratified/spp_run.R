@@ -3,8 +3,7 @@ source("./LFD WGTED.R")
 library(ggplot2)
 library(dplyr)
 library(slider)
-input <- Sys.getenv("MYPATH")
-load(file.path(Sys.getenv("FILEPATH"),"data/njot_all.RData"))
+load(file.path(Sys.getenv("VPATH"),"njot_all.RData"))
 catch <- catch[catch$SPP==631,]
 second <- length[length$SPP==631,]
 abund <- merge(tows, catch, all=T) 
