@@ -3,9 +3,10 @@ source("./LFD WGTED.R")
 library(ggplot2)
 library(dplyr)
 library(slider)
+common <- "SHEEPSHEAD"
 load(file.path(Sys.getenv("VPATH"),"njot_all.RData"))
-catch <- catch[catch$SPP==631,]
-second <- length[length$SPP==631,]
+catch <- catch[catch$SPP==spp[spp$COMMON==common,]$SPP,]
+second <- length[length$SPP==spp[spp$COMMON==common,]$SPP,]
 abund <- merge(tows, catch, all=T) 
 abund$YEAR <- as.integer(sapply(abund$ID, function(x) substr(x, 1, 4)))
 abund <- abund[abund$VALIDITY > 0,]
@@ -45,6 +46,6 @@ outdir <- file.path(Sys.getenv("FILEPATH"),"output/sasr")
 #lf <- LFD(input, "Striped bass", cruise = "Apr", outdir = outdir, totlenin=T)
 #lf <- LFD(input, "Spot", outdir = outdir)
 
-index_annual <- WgtedAriM("Sheepshead", abund, outdir=outdir)
-index <- WgtedAriM(myspp="Sheepshead", abund, area="INM", cruise="AugOct", outdir=outdir)
-lf <- LFD("Sheepshead", abund, second, outdir = outdir)
+index_annual <- WgtedAriM(common, abund, outdir=outdir)
+index <- WgtedAriM(myspp=common, abund, area="INM", cruise="AugOct", outdir=outdir)
+lf <- LFD(common, abund, second, outdir = outdir)
