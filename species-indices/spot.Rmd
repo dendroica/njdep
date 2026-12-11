@@ -72,7 +72,7 @@ df <- df %>%
 
 ## Plot
 
-```{r pressure, fig.width = 10, echo=F, warning=FALSE}
+```{r pressure, fig.width = 10, echo=F, warning=FALSE, include=F}
 #we actually might not need this graph for anyone...
 scale_factor <- 0.0409020451
 
@@ -85,7 +85,7 @@ ggplot(df, aes(x = YEAR, group=1)) +
     name = "Stratified Mean CPUE (n)",
     # sec.axis reverses the mathematical scale transformation for the display labels
     sec.axis = sec_axis(~ . * scale_factor, name = "Stratified Mean Biomass per Tow (kg)")
-  ) +
+  ) + labs(title="Aug-Oct Inshore/Mid Strata") +
   theme_minimal()
 
 ```
@@ -95,13 +95,17 @@ ggplot(df, aes(x = YEAR, group=1)) +
 scale_factor <- 0.00112322807
 
 ggplot(df, aes(x = YEAR, group=1)) +
-  geom_area(aes(y = PERCENTF / scale_factor), color="lightpink", fill="lightpink", linewidth = 1) +
-  geom_line(aes(y = STRATNM), color="blue", linewidth = 1) +
+  geom_area(aes(y = PERCENTF / scale_factor, fill="Occurrence")) +
+  geom_line(aes(y = STRATNM, , color="CPUE")) +
+  scale_color_manual(name = NULL, values = c("CPUE" = "blue")) + 
+  scale_fill_manual(name = NULL, values = c("Occurrence" = "lightpink")) +
   scale_y_continuous(
     name = "Stratified Mean CPUE (n)",
     # sec.axis reverses the mathematical scale transformation for the display labels
     sec.axis = sec_axis(~ . * scale_factor, name = "Percent Frequency of Occurrence")
-  ) +
+  ) + 
+
+  labs(title="Aug-Oct Inshore/Mid Strata") +
   theme_minimal()
 
 ```
