@@ -11,6 +11,8 @@ knitr::opts_chunk$set(out.width = "100%")
 library(ggplot2)
 library(dplyr)
 library(slider)
+source("./njot-index-stratified/WGTED-ARIM.R")
+source("./njot-index-stratified/LFD WGTED.R")
 load(file.path(Sys.getenv("VPATH"),"njot_all.RData"))
 common <- "SPOT"
 catch <- catch[catch$SPP==spp[spp$COMMON==common,]$SPP,]
@@ -25,9 +27,7 @@ abund[is.na(abund$SPP),]$NUMBER <- 0
 abund <- abund[abund$VALIDITY > 0,]
 ```
 
-```{r spot}
-source("./njot-index-stratified/WGTED-ARIM.R")
-source("./njot-index-stratified/LFD WGTED.R")
+```{r spot, echo=F, warning=FALSE, include=FALSE}
 #abund2 <- read.dbf(file.path(Sys.getenv("FILEPATH"),"data/LXABUN.DBF"))
 #second2 <- read.dbf(file.path(Sys.getenv("FILEPATH"),"data/LXLENG.DBF"))
 outdir <- file.path(Sys.getenv("FILEPATH"),"output/sasr")
@@ -72,7 +72,7 @@ df <- df %>%
 
 ## Plot
 
-```{r pressure, fig.width = 10}
+```{r pressure, fig.width = 10, echo=F, warning=FALSE}
 scale_factor <- 0.0409020451
 
 ggplot(df, aes(x = YEAR, group=1)) +
