@@ -45,7 +45,11 @@ lf <- LFD(common, abund, second, outdir = outdir)
 ## Annual
 
 ```{r cars}
-knitr::kable(index_annual)
+indexout <- c("YEAR", "Total Samples (n)", "Samples with species (n)",
+              "Percent Frequency Of Occurrence", "Total (n)", 
+              "Stratified Arithmetic Mean (n)", "SE (n)",	"Total (kg)",
+              "Stratified Arithmetic Mean (kg)", "SE (kg)")
+knitr::kable(index_annual, col.names=indexout)
 df <- index_annual[[1]][-nrow(index_annual[[1]]), ]
 df <- df %>%
   mutate(avg_3 = slide_dbl(STRATNM, mean, .before = 2, .complete = TRUE),
@@ -55,7 +59,7 @@ df <- df %>%
 ## Aug-Oct Inshore/Mid Strata
 
 ```{r car}
-knitr::kable(index)
+knitr::kable(index, col.names=indexout)
 df <- index[[1]][-nrow(index[[1]]), ]
 df$YEAR <- as.integer(df$YEAR)
 df <- df %>%
@@ -113,5 +117,7 @@ ggplot(df, aes(x = YEAR, group=1)) +
 ## CAL
 
 ```{r cas}
-knitr::kable(lf)
+knitr::kable(lf, col.names = c("YEAR", "Total Samples (n)", "Total (n)",
+                               "Stratified Arithmetic Mean (n)", "SE (n)",
+                               colnames(lf)[6:length(colnames(lf))]))
 ```
