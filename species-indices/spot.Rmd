@@ -14,7 +14,7 @@ library(slider)
 source("./njot-index-stratified/WGTED-ARIM.R")
 source("./njot-index-stratified/LFD WGTED.R")
 load(file.path(Sys.getenv("VPATH"),"njot_all.RData"))
-common <- "SPOT"
+common <- "ATLANTIC CROAKER"
 catch <- catch[catch$SPP==spp[spp$COMMON==common,]$SPP,]
 second <- length[length$SPP==spp[spp$COMMON==common,]$SPP,]
 abund <- merge(tows, catch, all=T) 
@@ -60,6 +60,11 @@ df <- df %>%
 
 ```{r car}
 knitr::kable(index, col.names=indexout)
+```
+
+## Plot
+
+```{r pressure, fig.width = 10, echo=F, warning=FALSE, include=F}
 df <- index[[1]][-nrow(index[[1]]), ]
 df$YEAR <- as.integer(df$YEAR)
 df <- df %>%
@@ -72,11 +77,6 @@ df <- df %>%
       fill = list(value = NA)
     ) %>% # Fills new value columns with NA
     ungroup()
-```
-
-## Plot
-
-```{r pressure, fig.width = 10, echo=F, warning=FALSE, include=F}
 #we actually might not need this graph for anyone...
 scale_factor <- 0.0409020451
 
@@ -96,7 +96,10 @@ ggplot(df, aes(x = YEAR, group=1)) +
 
 ```{r pct, fig.width = 10, echo=F, warning=FALSE}
 #we actually might not need this graph for anyone...
-scale_factor <- 0.00112322807
+scale_factor <- df$PERCENTF/df$STRATNM
+scale_factor <- scale_factor[36]
+
+df$PERCENTF[which(is.na(df$PERCENTF))] <- 0
 
 ggplot(df, aes(x = YEAR, group=1)) +
   geom_area(aes(y = PERCENTF / scale_factor, fill="Occurrence")) +
@@ -110,6 +113,44 @@ ggplot(df, aes(x = YEAR, group=1)) +
   ) + 
 
   labs(title="Aug-Oct Inshore/Mid Strata") +
+  theme_minimal()
+
+```
+```{r pctaug, fig.width = 10, echo=F, warning=FALSE}
+index <- WgtedAriM(myspp=common, abund, cruise="AugOct", outdir=outdir)
+
+knitr::kable(index, col.names=indexout)
+
+df <- index[[1]][-nrow(index[[1]]), ]
+df$YEAR <- as.integer(df$YEAR)
+df <- df %>%
+  mutate(avg_3 = slide_dbl(STRATNM, mean, .before = 2, .complete = TRUE),
+         avg_3w = slide_dbl(STRATWM, mean, .before = 2, .complete = TRUE))
+
+df <- df %>%
+    complete(
+      YEAR = full_seq(c(1988, max(YEAR)), period = 1), # Fills sequence based on min/max in group
+      fill = list(value = NA)
+    ) %>% # Fills new value columns with NA
+    ungroup()
+
+#scale_factor <- (df$PERCENTF/df$STRATNM)[37]
+scale_factor <- 0.000845
+
+df$PERCENTF[which(is.na(df$PERCENTF))] <- 0
+
+ggplot(df, aes(x = YEAR, group=1)) +
+  geom_area(aes(y = PERCENTF / scale_factor, fill="Occurrence")) +
+  geom_line(aes(y = STRATNM, , color="CPUE")) +
+  scale_color_manual(name = NULL, values = c("CPUE" = "blue")) + 
+  scale_fill_manual(name = NULL, values = c("Occurrence" = "green")) +
+  scale_y_continuous(
+    name = "Stratified Mean CPUE (n)",
+    # sec.axis reverses the mathematical scale transformation for the display labels
+    sec.axis = sec_axis(~ . * scale_factor, name = "Percent Frequency of Occurrence")
+  ) + 
+
+  labs(title="Aug-Oct") +
   theme_minimal()
 
 ```
