@@ -14,7 +14,9 @@ library(slider)
 source("./njot-index-stratified/WGTED-ARIM.R")
 source("./njot-index-stratified/LFD WGTED.R")
 load(file.path(Sys.getenv("VPATH"),"njot_all.RData"))
+outdir <- file.path(Sys.getenv("FILEPATH"),"output/sasr")
 common <- "ATLANTIC CROAKER"
+
 catch <- catch[catch$SPP==spp[spp$COMMON==common,]$SPP,]
 second <- length[length$SPP==spp[spp$COMMON==common,]$SPP,]
 abund <- merge(tows, catch, all=T) 
@@ -30,7 +32,6 @@ abund <- abund[abund$VALIDITY > 0,]
 ```{r spot, echo=F, warning=FALSE, include=FALSE}
 #abund2 <- read.dbf(file.path(Sys.getenv("FILEPATH"),"data/LXABUN.DBF"))
 #second2 <- read.dbf(file.path(Sys.getenv("FILEPATH"),"data/LXLENG.DBF"))
-outdir <- file.path(Sys.getenv("FILEPATH"),"output/sasr")
 
 index_annual <- WgtedAriM(common, abund, outdir=outdir)
 index <- WgtedAriM(myspp=common, abund, area="INM", cruise="AugOct", outdir=outdir)
