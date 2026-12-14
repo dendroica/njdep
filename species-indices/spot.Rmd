@@ -11,11 +11,12 @@ knitr::opts_chunk$set(out.width = "100%")
 library(ggplot2)
 library(dplyr)
 library(slider)
+library(patchwork)
 source("./njot-index-stratified/WGTED-ARIM.R")
 source("./njot-index-stratified/LFD WGTED.R")
 load(file.path(Sys.getenv("VPATH"),"njot_all.RData"))
 outdir <- file.path(Sys.getenv("FILEPATH"),"output/sasr")
-common <- "ATLANTIC CROAKER"
+common <- "SPOT"
 
 catch <- catch[catch$SPP==spp[spp$COMMON==common,]$SPP,]
 second <- length[length$SPP==spp[spp$COMMON==common,]$SPP,]
@@ -153,7 +154,23 @@ ggplot(df, aes(x = YEAR, group=1)) +
 
   labs(title="Aug-Oct") +
   theme_minimal()
+```
 
+## Experimental plots
+
+```{r exp}
+df_long <- df %>%
+  pivot_longer(
+    cols = c(PERCENTF, STRATNM),
+    names_to = "variable",
+    values_to = "value"
+  )
+
+ggplot(df_long, aes(x = YEAR, y = value)) +
+  geom_line() +  # Or geom_point(), geom_col(), etc.
+  facet_wrap(~ variable, scales = "free_y", ncol = 1) + # Use scales = "fixed" if units match
+  #theme_minimal() +
+  labs(x = "Year")
 ```
 
 ## CAL
