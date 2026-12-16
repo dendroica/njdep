@@ -25,9 +25,11 @@ abund$YEAR <- as.integer(sapply(abund$ID, function(x) substr(x, 1, 4)))
 abund <- abund[abund$VALIDITY > 0,]
 second <- merge(tows, second)
 second <- second[second$VALIDITY > 0,]
+write.csv(second, file.path(outdir, paste0(common, "_Lengths.csv")), row.names=F)
 abund[is.na(abund$SPP),]$WEIGHT <- 0
 abund[is.na(abund$SPP),]$NUMBER <- 0
 abund <- abund[abund$VALIDITY > 0,]
+write.csv(abund, file.path(outdir, paste0(common, "_Catch.csv")), row.names=F)
 ```
 
 ```{r spot, echo=F, warning=FALSE, include=FALSE}
