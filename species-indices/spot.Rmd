@@ -154,6 +154,21 @@ ggplot(df, aes(x = YEAR, group=1)) +
 
   labs(title="Aug-Oct") +
   theme_minimal()
+
+#Stacy is down to simplify this just to the line plot
+ggplot(df, aes(x = YEAR, group=1)) +
+  #geom_area(aes(y = PERCENTF / scale_factor, fill="Occurrence")) +
+  geom_line(aes(y = STRATNM, , color="CPUE")) +
+  scale_color_manual(name = NULL, values = c("CPUE" = "blue")) + 
+  #scale_fill_manual(name = NULL, values = c("Occurrence" = "green")) +
+  scale_y_continuous(
+    name = "Stratified Mean CPUE (n)"#,
+    # sec.axis reverses the mathematical scale transformation for the display labels
+    #sec.axis = sec_axis(~ . * scale_factor, name = "Percent Frequency of Occurrence")
+  ) + 
+
+  labs(title="Aug-Oct") +
+  theme_minimal()
 ```
 
 ## Experimental plots
